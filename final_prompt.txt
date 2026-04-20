@@ -1,0 +1,63 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: psf/requests
+- Local repo: /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_goldeneye_quw000gp/repo  (read & edit files here)
+- Docker container: bugbash-0ad9bfc1  (test here, repo mounted at /repo)
+
+## Problem Statement
+## HEAD requests stopped following redirects after upgrading
+
+I just upgraded to the latest version of requests and noticed that HEAD requests no longer follow redirects, even when I explicitly tell them to.
+
+Before upgrading, my monitoring script was doing something like:
+
+```python
+import requests
+r = requests.head('http://my-service.example.com/old-endpoint', allow_redirects=True)
+print(r.status_code)  # used to print 200
+```
+
+This used to work fine -- it would follow the 301 redirect and give me back a 200. Now, after upgrading, I always get a 301 back. The redirect is just... not followed. It's like the `allow_redirects=True` part is being completely ignored.
+
+I double-checked and the redirect chain is fine (curl follows it without issue). And if I switch from `requests.head()` to `requests.get()`, the redirect is followed correctly. So it seems specific to HEAD requests.
+
+I'm wondering if maybe some dependency update broke something? Or perhaps there's some new default behavior for HEAD that I'm not aware of? I checked the changelog but didn't see anything mentioned about HEAD redirect behavior changing.
+
+This is breaking our uptime monitoring because we rely on HEAD requests to check endpoint health, and many of our services use redirects. We're getting false alerts everywhere because the monitoring sees 301s instead of 200s.
+
+Environment:
+- Python 3.10
+- requests (latest from pip)
+- Running on Ubuntu 22.04 in Docker
+
+Any ideas what might be going on? Is this an intentional change?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-0ad9bfc1 bash -c "cd /repo && pip install -e '.[socks]' && pip install pytest pytest-httpbin httpbin trustme pytest-cov pytest-mock pytest-xdist"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_goldeneye_quw000gp/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-0ad9bfc1 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get tests/test_requests.py::TestTimeout::test_encoded_methods -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_goldeneye_quw000gp/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_goldeneye_quw000gp/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-0ad9bfc1 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get tests/test_requests.py::TestTimeout::test_encoded_methods -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_goldeneye_quw000gp/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

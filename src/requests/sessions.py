@@ -52,11 +52,6 @@ from .utils import (  # noqa: F401
     to_key_val_list,
 )
 
-# Valid HTTP methods accepted by Session.request().
-_VALID_METHODS = frozenset(
-    {"GET", "OPTIONS", "HEAD", "POST", "PUT", "PATCH", "DELETE"}
-)
-
 # Preferred clock, based on which one is more accurate on a given system.
 if sys.platform == "win32":
     preferred_clock = time.perf_counter
@@ -566,14 +561,6 @@ class Session(SessionRedirectMixin):
             If Tuple, ('cert', 'key') pair.
         :rtype: requests.Response
         """
-        # Normalize and validate the HTTP method.
-        method = method.upper()
-        if method not in _VALID_METHODS:
-            raise ValueError(
-                f"Invalid HTTP method {method!r}.  "
-                f"Supported methods: {', '.join(sorted(_VALID_METHODS))}"
-            )
-
         # Create the Request.
         req = Request(
             method=method.upper(),

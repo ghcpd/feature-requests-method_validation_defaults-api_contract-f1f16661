@@ -10,33 +10,9 @@ This module implements the Requests API.
 
 from . import sessions
 
-# Standard HTTP methods recognized by the API layer.
-_VALID_METHODS = frozenset(
-    {"GET", "OPTIONS", "HEAD", "POST", "PUT", "PATCH", "DELETE"}
-)
-
 # Per-method default keyword argument overrides.  These are applied via
 # ``setdefault`` so that callers can still override them explicitly.
-_METHOD_DEFAULTS = {
-    "HEAD": {"allow_redirects": False},
-}
-
-
-def _validate_method(method):
-    """Normalize *method* to uppercase and validate it against the set of
-    standard HTTP methods.
-
-    :param method: HTTP method string.
-    :return: uppercased method string.
-    :raises ValueError: when *method* is not a recognised HTTP method.
-    """
-    method = method.upper()
-    if method not in _VALID_METHODS:
-        raise ValueError(
-            f"Invalid HTTP method {method!r}.  "
-            f"Supported methods: {', '.join(sorted(_VALID_METHODS))}"
-        )
-    return method
+_METHOD_DEFAULTS = {"HEAD": {"allow_redirects": False}}
 
 
 def request(method, url, **kwargs):
@@ -80,13 +56,13 @@ def request(method, url, **kwargs):
       <Response [200]>
     """
 
-    method = _validate_method(method)
+    method = method.upper()
 
     # Apply per-method defaults (e.g. HEAD → allow_redirects=False).
     defaults = _METHOD_DEFAULTS.get(method)
     if defaults:
         for key, value in defaults.items():
-            kwargs[key] = value
+            kwargs.setdefault(key, value)
 
     # By using the 'with' statement we are sure the session is closed, thus we
     # avoid leaving sockets open which can trigger a ResourceWarning in some
