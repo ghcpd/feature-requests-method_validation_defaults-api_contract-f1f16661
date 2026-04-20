@@ -30,6 +30,8 @@ def _validate_method(method):
     :return: uppercased method string.
     :raises ValueError: when *method* is not a recognised HTTP method.
     """
+    if isinstance(method, bytes):
+        method = method.decode("utf-8")
     method = method.upper()
     if method not in _VALID_METHODS:
         raise ValueError(
@@ -83,10 +85,11 @@ def request(method, url, **kwargs):
     method = _validate_method(method)
 
     # Apply per-method defaults (e.g. HEAD → allow_redirects=False).
+    # Use setdefault so callers can still override them explicitly.
     defaults = _METHOD_DEFAULTS.get(method)
     if defaults:
         for key, value in defaults.items():
-            kwargs[key] = value
+            kwargs.setdefault(key, value)
 
     # By using the 'with' statement we are sure the session is closed, thus we
     # avoid leaving sockets open which can trigger a ResourceWarning in some

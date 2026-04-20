@@ -1,0 +1,649 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `8e03b4ac-0d2e-4f1a-a87f-5e6c3312dd3c`  
+> - **Started:** 4/20/2026, 7:50:57 AM  
+> - **Duration:** 1m 2s  
+> - **Exported:** 4/20/2026, 7:52:00 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_9f00eccf.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_9f00eccf.txt.**
+
+/tmp/prompt_9f00eccf.txt
+
+<details>
+<summary>64 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: psf/requests
+7. - Local repo: /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo  (read & edit files here)
+8. - Docker container: bugbash-6b918df5  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## HEAD requests stopped following redirects after upgrading
+12. 
+13. I just upgraded to the latest version of requests and noticed that HEAD requests no longer follow redirects, even when I explicitly tell them to.
+14. 
+15. Before upgrading, my monitoring script was doing something like:
+16. 
+17. ```python
+18. import requests
+19. r = requests.head('http://my-service.example.com/old-endpoint', allow_redirects=True)
+20. print(r.status_code)  # used to print 200
+21. ```
+22. 
+23. This used to work fine -- it would follow the 301 redirect and give me back a 200. Now, after upgrading, I always get a 301 back. The redirect is just... not followed. It's like the `allow_redirects=True` part is being completely ignored.
+24. 
+25. I double-checked and the redirect chain is fine (curl follows it without issue). And if I switch from `requests.head()` to `requests.get()`, the redirect is followed correctly. So it seems specific to HEAD requests.
+26. 
+27. I'm wondering if maybe some dependency update broke something? Or perhaps there's some new default behavior for HEAD that I'm not aware of? I checked the changelog but didn't see anything mentioned about HEAD redirect behavior changing.
+28. 
+29. This is breaking our uptime monitoring because we rely on HEAD requests to check endpoint health, and many of our services use redirects. We're getting false alerts everywhere because the monitoring sees 301s instead of 200s.
+30. 
+31. Environment:
+32. - Python 3.10
+33. - requests (latest from pip)
+34. - Running on Ubuntu 22.04 in Docker
+35. 
+36. Any ideas what might be going on? Is this an intentional change?
+37. 
+38. ## Setup (if needed)
+39. ```bash
+40. docker exec bugbash-6b918df5 bash -c "cd /repo && pip install -e '.[socks]' && pip install pytest pytest-httpbin httpbin trustme pytest-cov pytest-mock pytest-xdist"
+41. ```
+42. 
+43. ## Testing
+44. Files are bind-mounted — edits in /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo are immediately visible
+45. in the container. No sync step is needed.
+46. ```bash
+47. docker exec bugbash-6b918df5 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get tests/test_requests.py::TestTimeout::test_encoded_methods -xvs"
+48. ```
+49. 
+50. ## Workflow
+51. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo.
+52.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+53. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+54. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo.
+55. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+56.    docker exec bugbash-6b918df5 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get tests/test_requests.py::TestTimeout::test_encoded_methods -xvs"
+57. 5. **Iterate** until all tests pass.
+58. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo && git diff` to output the final patch.
+59. 
+60. IMPORTANT:
+61. - Only modify files necessary to fix the bug.
+62. - Do NOT refactor or change unrelated code.
+63. - Ensure ALL existing tests still pass.
+64.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src.**
+
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src
+
+```
+requests
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo**
+
+"src/requests/*.py" in /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/structures.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/__version__.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/models.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/cookies.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/exceptions.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/certs.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/status_codes.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/help.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/auth.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/_internal_utils.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/__init__.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/adapters.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/packages.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/compat.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/hooks.py
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/utils.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py**
+
+"allow_redirects" (/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py)
+
+```
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py:    "HEAD": {"allow_redirects": False},
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py:    :param allow_redirects: (optional) Boolean. Enable/disable GET/OPTIONS/POST/PUT/PATCH/DELETE/HEAD redirection. Defaults to ``True``.
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py:    :type allow_redirects: bool
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py:    # Apply per-method defaults (e.g. HEAD → allow_redirects=False).
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py:        `allow_redirects` is not provided, it will be set to `False` (as
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py**
+
+"allow_redirects" (/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py)
+
+<details>
+<summary>11 matches</summary>
+
+```
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:                    allow_redirects=False,
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        allow_redirects=True,
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        :param allow_redirects: (optional) Set to True by default.
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        :type allow_redirects: bool
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:            "allow_redirects": allow_redirects,
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        kwargs.setdefault("allow_redirects", True)
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        kwargs.setdefault("allow_redirects", True)
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        kwargs.setdefault("allow_redirects", False)
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        allow_redirects = kwargs.pop("allow_redirects", True)
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        if allow_redirects:
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/sessions.py:        if not allow_redirects:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py.**
+
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py
+
+<details>
+<summary>193 lines</summary>
+
+```
+1. """
+2. requests.api
+3. ~~~~~~~~~~~~
+4. 
+5. This module implements the Requests API.
+6. 
+7. :copyright: (c) 2012 by Kenneth Reitz.
+8. :license: Apache2, see LICENSE for more details.
+9. """
+10. 
+11. from . import sessions
+12. 
+13. # Standard HTTP methods recognized by the API layer.
+14. _VALID_METHODS = frozenset(
+15.     {"GET", "OPTIONS", "HEAD", "POST", "PUT", "PATCH", "DELETE"}
+16. )
+17. 
+18. # Per-method default keyword argument overrides.  These are applied via
+19. # ``setdefault`` so that callers can still override them explicitly.
+20. _METHOD_DEFAULTS = {
+21.     "HEAD": {"allow_redirects": False},
+22. }
+23. 
+24. 
+25. def _validate_method(method):
+26.     """Normalize *method* to uppercase and validate it against the set of
+27.     standard HTTP methods.
+28. 
+29.     :param method: HTTP method string.
+30.     :return: uppercased method string.
+31.     :raises ValueError: when *method* is not a recognised HTTP method.
+32.     """
+33.     method = method.upper()
+34.     if method not in _VALID_METHODS:
+35.         raise ValueError(
+36.             f"Invalid HTTP method {method!r}.  "
+37.             f"Supported methods: {', '.join(sorted(_VALID_METHODS))}"
+38.         )
+39.     return method
+40. 
+41. 
+42. def request(method, url, **kwargs):
+43.     """Constructs and sends a :class:`Request <Request>`.
+44. 
+45.     :param method: method for the new :class:`Request` object: ``GET``, ``OPTIONS``, ``HEAD``, ``POST``, ``PUT``, ``PATCH``, or ``DELETE``.
+46.     :param url: URL for the new :class:`Request` object.
+47.     :param params: (optional) Dictionary, list of tuples or bytes to send
+48.         in the query string for the :class:`Request`.
+49.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+50.         object to send in the body of the :class:`Request`.
+51.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+52.     :param headers: (optional) Dictionary of HTTP Headers to send with the :class:`Request`.
+53.     :param cookies: (optional) Dict or CookieJar object to send with the :class:`Request`.
+54.     :param files: (optional) Dictionary of ``'name': file-like-objects`` (or ``{'name': file-tuple}``) for multipart encoding upload.
+55.         ``file-tuple`` can be a 2-tuple ``('filename', fileobj)``, 3-tuple ``('filename', fileobj, 'content_type')``
+56.         or a 4-tuple ``('filename', fileobj, 'content_type', custom_headers)``, where ``'content_type'`` is a string
+57.         defining the content type of the given file and ``custom_headers`` a dict-like object containing additional headers
+58.         to add for the file.
+59.     :param auth: (optional) Auth tuple to enable Basic/Digest/Custom HTTP Auth.
+60.     :param timeout: (optional) How many seconds to wait for the server to send data
+61.         before giving up, as a float, or a :ref:`(connect timeout, read
+62.         timeout) <timeouts>` tuple.
+63.     :type timeout: float or tuple
+64.     :param allow_redirects: (optional) Boolean. Enable/disable GET/OPTIONS/POST/PUT/PATCH/DELETE/HEAD redirection. Defaults to ``True``.
+65.     :type allow_redirects: bool
+66.     :param proxies: (optional) Dictionary mapping protocol to the URL of the proxy.
+67.     :param verify: (optional) Either a boolean, in which case it controls whether we verify
+68.             the server's TLS certificate, or a string, in which case it must be a path
+69.             to a CA bundle to use. Defaults to ``True``.
+70.     :param stream: (optional) if ``False``, the response content will be immediately downloaded.
+71.     :param cert: (optional) if String, path to ssl client cert file (.pem). If Tuple, ('cert', 'key') pair.
+72.     :return: :class:`Response <Response>` object
+73.     :rtype: requests.Response
+74. 
+75.     Usage::
+76. 
+77.       >>> import requests
+78.       >>> req = requests.request('GET', 'https://httpbin.org/get')
+79.       >>> req
+80.       <Response [200]>
+81.     """
+82. 
+83.     method = _validate_method(method)
+84. 
+85.     # Apply per-method defaults (e.g. HEAD → allow_redirects=False).
+86.     defaults = _METHOD_DEFAULTS.get(method)
+87.     if defaults:
+88.         for key, value in defaults.items():
+89.             kwargs[key] = value
+90. 
+91.     # By using the 'with' statement we are sure the session is closed, thus we
+92.     # avoid leaving sockets open which can trigger a ResourceWarning in some
+93.     # cases, and look like a memory leak in others.
+94.     with sessions.Session() as session:
+95.         return session.request(method=method, url=url, **kwargs)
+96. 
+97. 
+98. def get(url, params=None, **kwargs):
+99.     r"""Sends a GET request.
+100. 
+101.     :param url: URL for the new :class:`Request` object.
+102.     :param params: (optional) Dictionary, list of tuples or bytes to send
+103.         in the query string for the :class:`Request`.
+104.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+105.     :return: :class:`Response <Response>` object
+106.     :rtype: requests.Response
+107.     """
+108. 
+109.     return request("GET", url, params=params, **kwargs)
+110. 
+111. 
+112. def options(url, **kwargs):
+113.     r"""Sends an OPTIONS request.
+114. 
+115.     :param url: URL for the new :class:`Request` object.
+116.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+117.     :return: :class:`Response <Response>` object
+118.     :rtype: requests.Response
+119.     """
+120. 
+121.     return request("OPTIONS", url, **kwargs)
+122. 
+123. 
+124. def head(url, **kwargs):
+125.     r"""Sends a HEAD request.
+126. 
+127.     :param url: URL for the new :class:`Request` object.
+128.     :param \*\*kwargs: Optional arguments that ``request`` takes. If
+129.         `allow_redirects` is not provided, it will be set to `False` (as
+130.         opposed to the default :meth:`request` behavior).
+131.     :return: :class:`Response <Response>` object
+132.     :rtype: requests.Response
+133.     """
+134. 
+135.     return request("HEAD", url, **kwargs)
+136. 
+137. 
+138. def post(url, data=None, json=None, **kwargs):
+139.     r"""Sends a POST request.
+140. 
+141.     :param url: URL for the new :class:`Request` object.
+142.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+143.         object to send in the body of the :class:`Request`.
+144.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+145.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+146.     :return: :class:`Response <Response>` object
+147.     :rtype: requests.Response
+148.     """
+149. 
+150.     return request("POST", url, data=data, json=json, **kwargs)
+151. 
+152. 
+153. def put(url, data=None, **kwargs):
+154.     r"""Sends a PUT request.
+155. 
+156.     :param url: URL for the new :class:`Request` object.
+157.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+158.         object to send in the body of the :class:`Request`.
+159.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+160.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+161.     :return: :class:`Response <Response>` object
+162.     :rtype: requests.Response
+163.     """
+164. 
+165.     return request("PUT", url, data=data, **kwargs)
+166. 
+167. 
+168. def patch(url, data=None, **kwargs):
+169.     r"""Sends a PATCH request.
+170. 
+171.     :param url: URL for the new :class:`Request` object.
+172.     :param data: (optional) Dictionary, list of tuples, bytes, or file-like
+173.         object to send in the body of the :class:`Request`.
+174.     :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+175.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+176.     :return: :class:`Response <Response>` object
+177.     :rtype: requests.Response
+178.     """
+179. 
+180.     return request("PATCH", url, data=data, **kwargs)
+181. 
+182. 
+183. def delete(url, **kwargs):
+184.     r"""Sends a DELETE request.
+185. 
+186.     :param url: URL for the new :class:`Request` object.
+187.     :param \*\*kwargs: Optional arguments that ``request`` takes.
+188.     :return: :class:`Response <Response>` object
+189.     :rtype: requests.Response
+190.     """
+191. 
+192.     return request("DELETE", url, **kwargs)
+193.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### 💬 Copilot
+
+Found the bug. In `api.py` lines 86-89, the code unconditionally overwrites kwargs with per-method defaults instead of using `setdefault`. So even if the user passes `allow_redirects=True`, it gets overwritten to `False` for HEAD requests.
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py.**
+
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py
+
+```
+File /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `bash`
+
+**Run the specified tests**
+
+$ docker exec bugbash-6b918df5 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get tests/test_requests.py::TestTimeout::test_encoded_methods -xvs 2>&1"
+
+<details>
+<summary>54 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: xdist-3.8.0, httpbin-2.1.0, mock-3.15.1, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get 127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /status/301 HTTP/1.1" 301 0
+127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /redirect/1 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /get HTTP/1.1" 200 0
+b''
+PASSED
+tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get 127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /status/302 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /redirect/1 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /get HTTP/1.1" 200 0
+PASSED
+tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get 127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /status/303 HTTP/1.1" 303 0
+127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /redirect/1 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:37] "HEAD /get HTTP/1.1" 200 0
+PASSED
+tests/test_requests.py::TestTimeout::test_encoded_methods FAILED
+
+=================================== FAILURES ===================================
+_______________________ TestTimeout.test_encoded_methods _______________________
+
+self = <tests.test_requests.TestTimeout object at 0x7a0f37c411b0>
+httpbin = <function prepare_url.<locals>.inner at 0x7a0f36ef2440>
+
+    def test_encoded_methods(self, httpbin):
+        """See: https://github.com/psf/requests/issues/2316"""
+>       r = requests.request(b"GET", httpbin("get"))
+
+tests/test_requests.py:2560: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/requests/api.py:83: in request
+    method = _validate_method(method)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+method = b'GET'
+
+    def _validate_method(method):
+        """Normalize *method* to uppercase and validate it against the set of
+        standard HTTP methods.
+    
+        :param method: HTTP method string.
+        :return: uppercased method string.
+        :raises ValueError: when *method* is not a recognised HTTP method.
+        """
+        method = method.upper()
+        if method not in _VALID_METHODS:
+>           raise ValueError(
+                f"Invalid HTTP method {method!r}.  "
+                f"Supported methods: {', '.join(sorted(_VALID_METHODS))}"
+            )
+E           ValueError: Invalid HTTP method b'GET'.  Supported methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT
+
+src/requests/api.py:35: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_requests.py::TestTimeout::test_encoded_methods - ValueError...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 3 passed in 0.85s ==========================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+The second failing test sends bytes (`b"GET"`) as method. The `_validate_method` needs to handle bytes input by decoding it.
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py.**
+
+/tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py
+
+```
+File /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo/src/requests/api.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `bash`
+
+**Run tests again**
+
+$ docker exec bugbash-6b918df5 bash -c "cd /repo && python3 -m pytest tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get tests/test_requests.py::TestTimeout::test_encoded_methods -xvs 2>&1 | tail -20"
+
+<details>
+<summary>19 lines</summary>
+
+```
+plugins: xdist-3.8.0, httpbin-2.1.0, mock-3.15.1, cov-7.1.0
+collecting ... collected 4 items
+
+tests/test_requests.py::TestRequests::test_http_301_doesnt_change_head_to_get 127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /status/301 HTTP/1.1" 301 0
+127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /redirect/1 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /get HTTP/1.1" 200 0
+b''
+PASSED
+tests/test_requests.py::TestRequests::test_http_302_doesnt_change_head_to_get 127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /status/302 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /redirect/1 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /get HTTP/1.1" 200 0
+PASSED
+tests/test_requests.py::TestRequests::test_http_303_doesnt_change_head_to_get 127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /status/303 HTTP/1.1" 303 0
+127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /redirect/1 HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:51:50] "HEAD /get HTTP/1.1" 200 0
+PASSED
+tests/test_requests.py::TestTimeout::test_encoded_methods 127.0.0.1 - - [20/Apr/2026 07:51:50] "GET /get HTTP/1.1" 200 222
+PASSED
+
+============================== 4 passed in 0.58s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+All 4 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-requests-method_validation_defaults-api_contract-f1f16661_claude-sonnet-4.6__daimaly/repo && git diff
+
+<details>
+<summary>25 lines</summary>
+
+```diff
+diff --git a/src/requests/api.py b/src/requests/api.py
+index 488dea4..3d22608 100644
+--- a/src/requests/api.py
++++ b/src/requests/api.py
+@@ -30,6 +30,8 @@ def _validate_method(method):
+     :return: uppercased method string.
+     :raises ValueError: when *method* is not a recognised HTTP method.
+     """
++    if isinstance(method, bytes):
++        method = method.decode("utf-8")
+     method = method.upper()
+     if method not in _VALID_METHODS:
+         raise ValueError(
+@@ -83,10 +85,11 @@ def request(method, url, **kwargs):
+     method = _validate_method(method)
+ 
+     # Apply per-method defaults (e.g. HEAD → allow_redirects=False).
++    # Use setdefault so callers can still override them explicitly.
+     defaults = _METHOD_DEFAULTS.get(method)
+     if defaults:
+         for key, value in defaults.items():
+-            kwargs[key] = value
++            kwargs.setdefault(key, value)
+ 
+     # By using the 'with' statement we are sure the session is closed, thus we
+     # avoid leaving sockets open which can trigger a ResourceWarning in some
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### 💬 Copilot
+
+Two bugs fixed in `src/requests/api.py`:
+
+1. **HEAD redirect bug**: Changed `kwargs[key] = value` → `kwargs.setdefault(key, value)` so per-method defaults (like `allow_redirects=False` for HEAD) are only applied when the caller didn't explicitly set them. Before, even `allow_redirects=True` was being overwritten.
+
+2. **Bytes method bug**: Added `bytes` → `str` decoding in `_validate_method` so `b"GET"` style method strings still work after the new validation was added.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
