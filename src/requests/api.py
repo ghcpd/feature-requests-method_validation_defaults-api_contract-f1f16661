@@ -9,6 +9,7 @@ This module implements the Requests API.
 """
 
 from . import sessions
+from ._internal_utils import to_native_string
 
 # Standard HTTP methods recognized by the API layer.
 _VALID_METHODS = frozenset(
@@ -30,7 +31,7 @@ def _validate_method(method):
     :return: uppercased method string.
     :raises ValueError: when *method* is not a recognised HTTP method.
     """
-    method = method.upper()
+    method = to_native_string(method.upper())
     if method not in _VALID_METHODS:
         raise ValueError(
             f"Invalid HTTP method {method!r}.  "
@@ -86,7 +87,7 @@ def request(method, url, **kwargs):
     defaults = _METHOD_DEFAULTS.get(method)
     if defaults:
         for key, value in defaults.items():
-            kwargs[key] = value
+            kwargs.setdefault(key, value)
 
     # By using the 'with' statement we are sure the session is closed, thus we
     # avoid leaving sockets open which can trigger a ResourceWarning in some

@@ -567,7 +567,7 @@ class Session(SessionRedirectMixin):
         :rtype: requests.Response
         """
         # Normalize and validate the HTTP method.
-        method = method.upper()
+        method = to_native_string(method.upper())
         if method not in _VALID_METHODS:
             raise ValueError(
                 f"Invalid HTTP method {method!r}.  "
